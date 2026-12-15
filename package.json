@@ -1,0 +1,49 @@
+{
+  "name": "file-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "文件收发站：在自己的设备间收发文件、文字和图片。",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhangjiale-zjl/file-desk.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev --hostname 127.0.0.1 --port 5173",
+    "build": "vinext build",
+    "start": "wrangler dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --port 5185 --inspector-port 0",
+    "check": "tsc --noEmit --incremental false",
+    "test": "node --experimental-strip-types --test tests/batch-delete.test.mjs tests/batch-download.test.mjs tests/cleanup.test.mjs tests/clipboard.test.mjs tests/copy-content.test.mjs tests/hash.test.mjs tests/parallel-download.test.mjs tests/upload-runner.test.mjs",
+    "test:http": "node tests/transfer.test.mjs --base=http://127.0.0.1:5185 && node tests/delete-http.check.mjs --base=http://127.0.0.1:5185 && node tests/download-http.check.mjs --base=http://127.0.0.1:5185"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "2.24.0",
+    "lucide-react": "1.31.0",
+    "next": "16.3.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "react-server-dom-webpack": "19.2.6",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.5",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.4"
+    }
+  },
+  "license": "MIT"
+}
